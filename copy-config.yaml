@@ -1,0 +1,17 @@
+---
+ - name: copy config file
+   hosts: websaervers
+   vars:
+     config_dest: etc/myapp/app.conf
+   tasks:
+     - name: copy config file
+       copy:
+         src: files/app.cofig
+         dest: "{{ config_dest }}"
+         backup: yes
+       notify: restart service
+   handlers:
+   - name: restart service
+     service:
+       name: myapp
+       state: restarted
